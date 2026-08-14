@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amulya Hospital | Hospital Appointment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="brand"><span>✚</span> Amulya Hospital</div>
+      <div class="hero-icon">🏥</div>
+      <h1>Welcome to Amulya Hospital</h1>
+      <p>Book a hospital appointment quickly and easily.</p>
+      <input id="userName" type="text" placeholder="Enter your name">
+      <button class="primary-btn" onclick="continueToApp()">Continue →</button>
+    </div>
+  </section>
+
+  <div id="appPage" class="hidden">
+    <header class="header">
+      <div class="brand"><span>✚</span> Amulya Hospital</div>
+      <nav>
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('appointments')">Appointments</button>
+        <button onclick="showSection('profile')">Profile</button>
+      </nav>
+    </header>
+
+    <main id="homeSection" class="container">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">Healthcare made simple</p>
+          <h1>Welcome, <span id="displayName">User</span>! 👋</h1>
+          <p class="muted">Find the right doctor and book your appointment.</p>
+        </div>
+        <div class="location-box">
+          <label>📍 Location</label>
+          <input id="locationSearch" type="text" placeholder="Search city or location..." oninput="searchLocation()">
+          <div id="locationResults" class="results"></div>
+          <div id="selectedLocation" class="selected-location">📍 Select your location</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Choose Consultation Type</h2>
+        <p class="muted">Select how you want to consult the doctor.</p>
+        <div class="consult-grid">
+          <button class="select-card" onclick="selectConsultation('Video Consultation', this)">
+            <span class="card-icon">💻</span><strong>Video Consultation</strong>
+            <span class="muted">Talk to a doctor from anywhere.</span>
+            <b>₹300 onwards</b>
+          </button>
+          <button class="select-card" onclick="selectConsultation('In-Person Appointment', this)">
+            <span class="card-icon">🏥</span><strong>In-Person Appointment</strong>
+            <span class="muted">Visit the hospital and meet the doctor.</span>
+            <b>₹500 onwards</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Medical Specialization</h2>
+        <p class="muted">Select the department you need.</p>
+        <div class="special-search">
+          <input id="specializationSearch" type="text" placeholder="🔎 Search medical specialization..." oninput="searchSpecialization()">
+        </div>
+        <div class="special-grid" id="specializationGrid">
+          <button class="special-card" data-name="Cardiology Heart cardiovascular" onclick="selectSpecialization('Cardiology',this)"><span>❤️</span><strong>Cardiology</strong><small>Heart & cardiovascular care</small></button>
+          <button class="special-card" data-name="Neurology Brain nervous system" onclick="selectSpecialization('Neurology',this)"><span>🧠</span><strong>Neurology</strong><small>Brain & nervous system</small></button>
+          <button class="special-card" data-name="Orthopedics Bones joints muscles" onclick="selectSpecialization('Orthopedics',this)"><span>🦴</span><strong>Orthopedics</strong><small>Bones, joints & muscles</small></button>
+          <button class="special-card" data-name="Pediatrics Children child" onclick="selectSpecialization('Pediatrics',this)"><span>👶</span><strong>Pediatrics</strong><small>Children's healthcare</small></button>
+          <button class="special-card" data-name="General Medicine General health" onclick="selectSpecialization('General Medicine',this)"><span>🩺</span><strong>General Medicine</strong><small>General health problems</small></button>
+          <button class="special-card" data-name="Dentistry Teeth oral" onclick="selectSpecialization('Dentistry',this)"><span>🦷</span><strong>Dentistry</strong><small>Teeth & oral health</small></button>
+          <button class="special-card" data-name="Ophthalmology Eye vision" onclick="selectSpecialization('Ophthalmology',this)"><span>👁️</span><strong>Ophthalmology</strong><small>Eye & vision care</small></button>
+          <button class="special-card" data-name="Dermatology Skin hair" onclick="selectSpecialization('Dermatology',this)"><span>🧴</span><strong>Dermatology</strong><small>Skin & hair care</small></button>
+          <button class="special-card" data-name="Pulmonology Lung respiratory breathing" onclick="selectSpecialization('Pulmonology',this)"><span>🫁</span><strong>Pulmonology</strong><small>Lung & respiratory care</small></button>
+          <button class="special-card" data-name="Oncology Cancer tumor" onclick="selectSpecialization('Oncology',this)"><span>🧬</span><strong>Oncology</strong><small>Cancer diagnosis & care</small></button>
+          <button class="special-card" data-name="Endocrinology Diabetes hormones" onclick="selectSpecialization('Endocrinology',this)"><span>🧪</span><strong>Endocrinology</strong><small>Hormones & diabetes care</small></button>
+          <button class="special-card" data-name="Nephrology Kidney renal" onclick="selectSpecialization('Nephrology',this)"><span>🫘</span><strong>Nephrology</strong><small>Kidney & renal care</small></button>
+          <button class="special-card" data-name="Gastroenterology Stomach digestive liver" onclick="selectSpecialization('Gastroenterology',this)"><span>🫀</span><strong>Gastroenterology</strong><small>Digestive system care</small></button>
+          <button class="special-card" data-name="Infectious Disease Infection fever viruses" onclick="selectSpecialization('Infectious Disease',this)"><span>🦠</span><strong>Infectious Disease</strong><small>Infection diagnosis & treatment</small></button>
+          <button class="special-card" data-name="Psychiatry Mental mental health" onclick="selectSpecialization('Psychiatry',this)"><span>🧠</span><strong>Psychiatry</strong><small>Mental health & wellbeing</small></button>
+          <button class="special-card" data-name="ENT Ear Nose Throat" onclick="selectSpecialization('ENT',this)"><span>👂</span><strong>ENT</strong><small>Ear, nose & throat care</small></button>
+          <button class="special-card" data-name="Gynecology Women women health" onclick="selectSpecialization('Gynecology',this)"><span>👩‍⚕️</span><strong>Gynecology</strong><small>Women's healthcare</small></button>
+          <button class="special-card" data-name="Obstetrics Pregnancy maternity" onclick="selectSpecialization('Obstetrics',this)"><span>🤰</span><strong>Obstetrics</strong><small>Pregnancy & maternity care</small></button>
+          <button class="special-card" data-name="Hematology Blood blood disorders" onclick="selectSpecialization('Hematology',this)"><span>🩸</span><strong>Hematology</strong><small>Blood & blood disorders</small></button>
+          <button class="special-card" data-name="Physiotherapy Physical rehabilitation" onclick="selectSpecialization('Physiotherapy',this)"><span>🏃</span><strong>Physiotherapy</strong><small>Movement & rehabilitation</small></button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Available Doctors</h2>
+        <p class="muted">Choose your preferred doctor.</p>
+        <div class="doctor-grid">
+          <article class="doctor-card">
+            <div class="doctor-avatar">👨‍⚕️</div><h3>Dr. Rahul Kumar</h3><p>MBBS, MD — Cardiology</p>
+            <div class="rating">⭐ 4.8</div><p class="muted">12 Years Experience</p><b>₹500 Consultation</b><span class="available">● Available Today</span>
+            <button class="primary-btn full" onclick="selectDoctor('Dr. Rahul Kumar','MBBS, MD — Cardiology','₹500')">Book Appointment</button>
+          </article>
+          <article class="doctor-card">
+            <div class="doctor-avatar">👩‍⚕️</div><h3>Dr. Priya Sharma</h3><p>MBBS, MD — Neurology</p>
+            <div class="rating">⭐ 4.9</div><p class="muted">10 Years Experience</p><b>₹600 Consultation</b><span class="available">● Available Today</span>
+            <button class="primary-btn full" onclick="selectDoctor('Dr. Priya Sharma','MBBS, MD — Neurology','₹600')">Book Appointment</button>
+          </article>
+          <article class="doctor-card">
+            <div class="doctor-avatar">👨‍⚕️</div><h3>Dr. Arjun Reddy</h3><p>MBBS, MS — Orthopedics</p>
+            <div class="rating">⭐ 4.7</div><p class="muted">15 Years Experience</p><b>₹550 Consultation</b><span class="available">● Available Today</span>
+            <button class="primary-btn full" onclick="selectDoctor('Dr. Arjun Reddy','MBBS, MS — Orthopedics','₹550')">Book Appointment</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Select Date & Time</h2>
+        <div class="date-grid">
+          <button onclick="selectDate('13 Aug 2026',this)">Today<br><b>13 Aug</b></button>
+          <button onclick="selectDate('14 Aug 2026',this)">Tomorrow<br><b>14 Aug</b></button>
+          <button onclick="selectDate('15 Aug 2026',this)">Saturday<br><b>15 Aug</b></button>
+          <button onclick="selectDate('16 Aug 2026',this)">Sunday<br><b>16 Aug</b></button>
+        </div>
+        <h3 class="subhead">Available Time Slots</h3>
+        <div class="time-grid">
+          <button onclick="selectTime('09:00 AM',this)">09:00 AM</button><button onclick="selectTime('09:30 AM',this)">09:30 AM</button>
+          <button onclick="selectTime('10:00 AM',this)">10:00 AM</button><button onclick="selectTime('10:30 AM',this)">10:30 AM</button>
+          <button onclick="selectTime('01:00 PM',this)">01:00 PM</button><button onclick="selectTime('01:30 PM',this)">01:30 PM</button>
+          <button onclick="selectTime('05:00 PM',this)">05:00 PM</button><button onclick="selectTime('05:30 PM',this)">05:30 PM</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Patient Details</h2>
+        <div class="form-grid">
+          <label>Full Name<input id="patientName" placeholder="Enter full name"></label>
+          <label>Age<input id="patientAge" type="number" placeholder="Enter age"></label>
+          <label>Gender<select id="gender"><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+          <label>Phone Number<input id="phone" type="tel" placeholder="Enter phone number"></label>
+          <label>Email<input id="email" type="email" placeholder="Enter email"></label>
+          <label class="wide">Reason for Consultation<textarea id="reason" placeholder="Describe your problem..."></textarea></label>
+        </div>
+      </section>
+
+      <section class="summary-section">
+        <h2>Appointment Summary</h2>
+        <div class="summary-grid">
+          <div><small>📍 Location</small><strong id="summaryLocation">Not selected</strong></div>
+          <div><small>👨‍⚕️ Doctor</small><strong id="summaryDoctor">Not selected</strong></div>
+          <div><small>🩺 Specialization</small><strong id="summarySpecialization">Not selected</strong></div>
+          <div><small>💻 Consultation</small><strong id="summaryConsultation">Not selected</strong></div>
+          <div><small>📅 Date</small><strong id="summaryDate">Not selected</strong></div>
+          <div><small>⏰ Time</small><strong id="summaryTime">Not selected</strong></div>
+          <div><small>💰 Fee</small><strong id="summaryFee">Not selected</strong></div>
+        </div>
+        <button class="confirm-btn" onclick="confirmAppointment()">Confirm Appointment ✓</button>
+      </section>
+    </main>
+
+    <section id="confirmationPage" class="confirmation hidden">
+      <div class="success">✓</div>
+      <h1>Appointment Confirmed!</h1>
+      <p class="muted">Your appointment has been successfully booked.</p>
+      <div class="appointment-id">Appointment ID: <b id="appointmentId"></b></div>
+      <div class="confirm-details">
+        <p>👨‍⚕️ <b id="confirmDoctor"></b></p><p>🩺 <span id="confirmSpecialization"></span></p>
+        <p>📍 <span id="confirmLocation"></span></p><p>📅 <span id="confirmDate"></span></p><p>⏰ <span id="confirmTime"></span></p>
+      </div>
+      <div class="action-row"><button class="primary-btn" onclick="addCalendar()">📅 Save Appointment</button><button class="secondary-btn" onclick="showSection('home')">🏠 Back to Home</button></div>
+    </section>
+
+    <section id="appointmentsSection" class="profile-page hidden">
+      <h1>My Appointments</h1><div id="appointmentHistory"></div>
+    </section>
+
+    <section id="profileSection" class="profile-page hidden">
+      <h1>My Profile</h1><div class="profile-card"><div class="profile-avatar">👤</div><h2 id="profileName"></h2><p class="muted">Amulya Hospital Patient</p></div></section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
